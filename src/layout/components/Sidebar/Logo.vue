@@ -44,8 +44,8 @@ export default {
 .sidebar-logo-container {
   position: relative;
   width: 100%;
-  height: 80px;
-  line-height: 80px;
+  height: 90px;
+  line-height: 90px;
   background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(79, 70, 229, 0.05) 100%);
   text-align: center;
   overflow: hidden;
@@ -60,11 +60,11 @@ export default {
     padding: 0 20px;
 
     & .sidebar-logo {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       object-fit: cover;
-      margin-right: 12px;
+      margin-right: 14px;
     }
 
     & .sidebar-title {
@@ -73,15 +73,15 @@ export default {
       color: #fff;
       font-weight: 700;
       line-height: 1.2;
-      font-size: 16px;
+      font-size: 18px;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       letter-spacing: 0.5px;
     }
   }
 
   &.collapse {
-    height: 70px;
-    line-height: 70px;
+    height: 80px;
+    line-height: 80px;
 
     .sidebar-logo-link {
       padding: 0;
@@ -90,8 +90,8 @@ export default {
 
     .sidebar-logo {
       margin-right: 0px;
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
     }
   }
 }
