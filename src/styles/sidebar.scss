@@ -19,8 +19,8 @@
     left: 0;
     z-index: 1001;
     overflow: hidden;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
 
-    // reset element-ui css
     .horizontal-collapse-transition {
       transition: 0s width ease-in-out, 0s padding-left ease-in-out, 0s padding-right ease-in-out;
     }
@@ -39,7 +39,7 @@
 
     &.has-logo {
       .el-scrollbar {
-        height: calc(100% - 50px);
+        height: calc(100% - 140px);
       }
     }
 
@@ -54,7 +54,9 @@
     }
 
     .svg-icon {
-      margin-right: 16px;
+      margin-right: 14px;
+      width: 20px;
+      height: 20px;
     }
 
     .sub-el-icon {
@@ -66,9 +68,28 @@
       border: none;
       height: 100%;
       width: 100% !important;
+      background: transparent !important;
+      padding: 8px 12px;
     }
 
-    // menu hover
+    .el-menu-item,
+    .el-submenu__title {
+      height: 48px !important;
+      line-height: 48px !important;
+      border-radius: 8px !important;
+      margin: 4px 0;
+      padding: 0 16px !important;
+      font-size: $fontSizeBase !important;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .el-menu-item.is-active {
+      background: linear-gradient(135deg, $primaryColor 0%, $primaryHover 100%) !important;
+      color: #fff !important;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+
     .submenu-title-noDropdown,
     .el-submenu__title {
       &:hover {
@@ -83,21 +104,102 @@
     & .nest-menu .el-submenu>.el-submenu__title,
     & .el-submenu .el-menu-item {
       min-width: $sideBarWidth !important;
-      background-color: $subMenuBg !important;
+      background-color: transparent !important;
+      padding-left: 52px !important;
 
       &:hover {
-        background-color: $subMenuHover !important;
+        background-color: $menuHover !important;
+      }
+    }
+
+    .sidebar-user-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.1);
+
+      .user-info-wrapper {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+
+        &:hover {
+          background: $menuHover;
+        }
+
+        .user-avatar {
+          width: 44px;
+          height: 44px;
+          border-radius: 12px;
+          object-fit: cover;
+          border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-details {
+          margin-left: 12px;
+          flex: 1;
+
+          .user-name {
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+            display: block;
+          }
+
+          .user-role {
+            color: $sidebarText;
+            font-size: 12px;
+            display: block;
+            margin-top: 2px;
+          }
+        }
+
+        .user-menu-icon {
+          color: $sidebarText;
+          font-size: 16px;
+          transition: transform 0.2s ease;
+        }
       }
     }
   }
 
   .hideSidebar {
     .sidebar-container {
-      width: 54px !important;
+      width: 72px !important;
+
+      .sidebar-user-info {
+        padding: 12px;
+
+        .user-info-wrapper {
+          justify-content: center;
+
+          .user-avatar {
+            width: 40px;
+            height: 40px;
+          }
+
+          .user-details,
+          .user-menu-icon {
+            display: none;
+          }
+        }
+      }
+
+      .has-logo {
+        .el-scrollbar {
+          height: calc(100% - 110px);
+        }
+      }
     }
 
     .main-container {
-      margin-left: 54px;
+      margin-left: 72px;
     }
 
     .submenu-title-noDropdown {
@@ -108,11 +210,11 @@
         padding: 0 !important;
 
         .svg-icon {
-          margin-left: 20px;
+          margin-left: 24px;
         }
 
         .sub-el-icon {
-          margin-left: 19px;
+          margin-left: 23px;
         }
       }
     }
@@ -124,11 +226,11 @@
         padding: 0 !important;
 
         .svg-icon {
-          margin-left: 20px;
+          margin-left: 24px;
         }
 
         .sub-el-icon {
-          margin-left: 19px;
+          margin-left: 23px;
         }
 
         .el-submenu__icon-arrow {
@@ -156,7 +258,6 @@
     min-width: $sideBarWidth !important;
   }
 
-  // mobile responsive
   .mobile {
     .main-container {
       margin-left: 0px;
@@ -185,7 +286,6 @@
   }
 }
 
-// when menu collapsed
 .el-menu--vertical {
   &>.el-menu {
     .svg-icon {
@@ -200,12 +300,10 @@
   .nest-menu .el-submenu>.el-submenu__title,
   .el-menu-item {
     &:hover {
-      // you can use $subMenuHover
       background-color: $menuHover !important;
     }
   }
 
-  // the scroll bar appears when the subMenu is too long
   >.el-menu--popup {
     max-height: 100vh;
     overflow-y: auto;

@@ -4,29 +4,10 @@
 
     <breadcrumb class="breadcrumb-container" />
 
-    <div class="right-menu">
-      <el-dropdown class="avatar-container" trigger="click">
-        <div class="avatar-wrapper">
-          <img :src="avatar+'?imageView2/1/w/80/h/80'" class="user-avatar">
-          <i class="el-icon-caret-bottom" />
-        </div>
-        <el-dropdown-menu slot="dropdown" class="user-dropdown">
-          <router-link to="/">
-            <el-dropdown-item>
-              Home
-            </el-dropdown-item>
-          </router-link>
-          <a target="_blank" href="https://github.com/PanJiaChen/vue-admin-template/">
-            <el-dropdown-item>Github</el-dropdown-item>
-          </a>
-          <a target="_blank" href="https://panjiachen.github.io/vue-element-admin-site/#/">
-            <el-dropdown-item>Docs</el-dropdown-item>
-          </a>
-          <el-dropdown-item divided @click.native="logout">
-            <span style="display:block;">Log Out</span>
-          </el-dropdown-item>
-        </el-dropdown-menu>
-      </el-dropdown>
+    <div class="navbar-right">
+      <div class="navbar-info">
+        <span class="date-text">{{ currentDate }}</span>
+      </div>
     </div>
   </div>
 </template>
@@ -35,25 +16,42 @@
 import { mapGetters } from 'vuex'
 import Breadcrumb from '@/components/Breadcrumb'
 import Hamburger from '@/components/Hamburger'
+import { parseTime } from '@/utils'
 
 export default {
   components: {
     Breadcrumb,
     Hamburger
   },
+  data() {
+    return {
+      timer: null
+    }
+  },
   computed: {
     ...mapGetters([
-      'sidebar',
-      'avatar'
-    ])
+      'sidebar'
+    ]),
+    currentDate() {
+      return parseTime(new Date(), '{y}年{m}月{d}日 星期{a}')
+    }
+  },
+  created() {
+    this.startTimer()
+  },
+  beforeDestroy() {
+    if (this.timer) {
+      clearInterval(this.timer)
+    }
   },
   methods: {
     toggleSideBar() {
       this.$store.dispatch('app/toggleSideBar')
     },
-    async logout() {
-      await this.$store.dispatch('user/logout')
-      this.$router.push(`/login?redirect=${this.$route.fullPath}`)
+    startTimer() {
+      this.timer = setInterval(() => {
+        this.$forceUpdate()
+      }, 60000)
     }
   }
 }
@@ -61,77 +59,55 @@ export default {
 
 <style lang="scss" scoped>
 .navbar {
-  height: 50px;
+  height: 56px;
   overflow: hidden;
   position: relative;
   background: #fff;
-  box-shadow: 0 1px 4px rgba(0,21,41,.08);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
 
   .hamburger-container {
-    line-height: 46px;
+    line-height: 56px;
     height: 100%;
-    float: left;
     cursor: pointer;
     transition: background .3s;
-    -webkit-tap-highlight-color:transparent;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
 
     &:hover {
-      background: rgba(0, 0, 0, .025)
+      background: rgba(99, 102, 241, 0.05);
     }
   }
 
   .breadcrumb-container {
-    float: left;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-left: 16px;
   }
 
-  .right-menu {
-    float: right;
-    height: 100%;
-    line-height: 50px;
+  .navbar-right {
+    display: flex;
+    align-items: center;
+    padding-right: 20px;
 
-    &:focus {
-      outline: none;
-    }
+    .navbar-info {
+      display: flex;
+      align-items: center;
 
-    .right-menu-item {
-      display: inline-block;
-      padding: 0 8px;
-      height: 100%;
-      font-size: 18px;
-      color: #5a5e66;
-      vertical-align: text-bottom;
-
-      &.hover-effect {
-        cursor: pointer;
-        transition: background .3s;
-
-        &:hover {
-          background: rgba(0, 0, 0, .025)
-        }
-      }
-    }
-
-    .avatar-container {
-      margin-right: 30px;
-
-      .avatar-wrapper {
-        margin-top: 5px;
-        position: relative;
-
-        .user-avatar {
-          cursor: pointer;
-          width: 40px;
-          height: 40px;
-          border-radius: 10px;
-        }
-
-        .el-icon-caret-bottom {
-          cursor: pointer;
-          position: absolute;
-          right: -20px;
-          top: 25px;
-          font-size: 12px;
-        }
+      .date-text {
+        color: #64748b;
+        font-size: 14px;
+        font-weight: 500;
+        background: #f8fafc;
+        padding: 6px 16px;
+        border-radius: 8px;
       }
     }
   }

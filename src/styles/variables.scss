@@ -1,18 +1,41 @@
-// sidebar
-$menuText:#bfcbd9;
-$menuActiveText:#409EFF;
-$subMenuActiveText:#f4f4f5; //https://github.com/ElemeFE/element/issues/12951
+$primaryColor: #6366f1;
+$primaryHover: #4f46e5;
+$primaryLight: #eef2ff;
 
-$menuBg:#304156;
-$menuHover:#263445;
+$successColor: #10b981;
+$warningColor: #f59e0b;
+$dangerColor: #ef4444;
 
-$subMenuBg:#1f2d3d;
-$subMenuHover:#001528;
+$sidebarBg: #1e293b;
+$sidebarText: #94a3b8;
+$sidebarActiveText: #ffffff;
+$sidebarHoverBg: #334155;
+$sidebarSubBg: #0f172a;
 
-$sideBarWidth: 210px;
+$cardBorderRadius: 12px;
+$buttonBorderRadius: 8px;
+$inputBorderRadius: 8px;
 
-// the :export directive is the magic sauce for webpack
-// https://www.bluematador.com/blog/how-to-share-variables-between-js-and-sass
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+$menuText: $sidebarText;
+$menuActiveText: $primaryColor;
+$subMenuActiveText: $sidebarActiveText;
+
+$menuBg: $sidebarBg;
+$menuHover: $sidebarHoverBg;
+
+$subMenuBg: $sidebarSubBg;
+$subMenuHover: $sidebarHoverBg;
+
+$sideBarWidth: 260px;
+
+$fontSizeBase: 15px;
+$fontSizeSmall: 13px;
+$fontSizeLarge: 17px;
+
 :export {
   menuText: $menuText;
   menuActiveText: $menuActiveText;
