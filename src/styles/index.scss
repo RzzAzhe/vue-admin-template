@@ -9,11 +9,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background-color: #f8fafc;
+  font-size: $fontSizeBase;
 }
 
 label {
-  font-weight: 700;
+  font-weight: 500;
 }
 
 html {
@@ -59,7 +61,124 @@ div:focus {
   }
 }
 
-// main-container global css
 .app-container {
-  padding: 20px;
+  padding: 24px;
+  background-color: #f8fafc;
+  min-height: calc(100vh - 50px);
+}
+
+.card {
+  background: #ffffff;
+  border-radius: $cardBorderRadius;
+  box-shadow: $shadow-sm;
+  padding: 24px;
+  margin-bottom: 24px;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: $shadow-md;
+  }
+}
+
+.el-card {
+  border-radius: $cardBorderRadius !important;
+  border: none !important;
+  box-shadow: $shadow-sm !important;
+
+  .el-card__header {
+    border-bottom: 1px solid #f1f5f9;
+    padding: 16px 20px;
+  }
+
+  .el-card__body {
+    padding: 20px;
+  }
+}
+
+.el-button {
+  border-radius: $buttonBorderRadius !important;
+  font-weight: 500;
+  padding: 10px 20px;
+
+  &--primary {
+    background-color: $primaryColor;
+    border-color: $primaryColor;
+
+    &:hover,
+    &:focus {
+      background-color: $primaryHover;
+      border-color: $primaryHover;
+    }
+  }
+}
+
+.el-input {
+  .el-input__inner {
+    border-radius: $inputBorderRadius !important;
+    border: 1px solid #e2e8f0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+      border-color: $primaryColor;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    &:hover {
+      border-color: #cbd5e1;
+    }
+  }
+}
+
+.el-select {
+  .el-input__inner {
+    border-radius: $inputBorderRadius !important;
+  }
+}
+
+.el-date-editor {
+  .el-input__inner {
+    border-radius: $inputBorderRadius !important;
+  }
+}
+
+.el-table {
+  border-radius: $cardBorderRadius;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: $shadow-sm;
+
+  th {
+    background-color: #f8fafc !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 14px 0 !important;
+  }
+
+  td {
+    padding: 14px 0 !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+  }
+
+  tr:hover > td {
+    background-color: #f8fafc !important;
+  }
+
+  &::before {
+    display: none !important;
+  }
+}
+
+.el-tag {
+  border-radius: 9999px !important;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+}
+
+.el-alert {
+  border-radius: $buttonBorderRadius !important;
+  border: none;
+  padding: 16px 20px;
 }
