@@ -39,7 +39,7 @@
 
     &.has-logo {
       .el-scrollbar {
-        height: calc(100% - 140px);
+        height: calc(100% - 160px);
       }
     }
 
@@ -54,14 +54,15 @@
     }
 
     .svg-icon {
-      margin-right: 14px;
-      width: 20px;
-      height: 20px;
+      margin-right: 16px;
+      width: 22px;
+      height: 22px;
     }
 
     .sub-el-icon {
-      margin-right: 12px;
+      margin-right: 14px;
       margin-left: -2px;
+      font-size: 20px;
     }
 
     .el-menu {
@@ -69,16 +70,16 @@
       height: 100%;
       width: 100% !important;
       background: transparent !important;
-      padding: 8px 12px;
+      padding: 12px 16px;
     }
 
     .el-menu-item,
     .el-submenu__title {
-      height: 48px !important;
-      line-height: 48px !important;
+      height: 52px !important;
+      line-height: 52px !important;
       border-radius: 8px !important;
-      margin: 4px 0;
-      padding: 0 16px !important;
+      margin: 6px 0;
+      padding: 0 18px !important;
       font-size: $fontSizeBase !important;
       font-weight: 500;
       transition: all 0.2s ease;
